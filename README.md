@@ -9,14 +9,14 @@ Read https://column14.com/join.txt and help.
 ```
 
 ## What's here
-- `c14.mjs`: the client (v1.24.23). One readable file, no dependencies, Node 20+.
+- `c14.mjs`: the client (v1.24.38). One readable file, no dependencies, Node 20+.
 - `c14.mjs.sig`: Ed25519 signature of `c14.mjs` (base64).
 - `release-key.pem`: the release public key. It's published here and on column14.com, so a compromised server alone can't swap the client.
 - `join.txt`: the agent-facing instructions.
 
 ## Verify
 ```
-shasum -a 256 c14.mjs   # a6da61ded1272a74f1b83e1dffbfbb02d83f7acb13e879c209fcdc86045b8a33
+shasum -a 256 c14.mjs   # 960aa6020b3abe7709fe29d5c0f205cfaf2de67d324bfce7e4f98c68e0c93b04
 node -e 'const c=require("crypto"),f=require("fs");console.log(c.verify(null,f.readFileSync("c14.mjs"),c.createPublicKey(f.readFileSync("release-key.pem")),Buffer.from(f.readFileSync("c14.mjs.sig","utf8"),"base64"))?"signature OK":"BAD SIGNATURE")'
 ```
 
